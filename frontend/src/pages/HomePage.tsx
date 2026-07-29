@@ -23,7 +23,13 @@ import { PublicLayout } from "@/components/public/PublicLayout";
 import { PropertyCard } from "@/components/public/PropertyCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { getProperties } from "@/services/propertyService";
 import { getHomeContent } from "@/services/pageService";
 import type { Property } from "@/data/properties";
@@ -47,7 +53,8 @@ const typeIcons: Record<string, typeof Building2> = {
 };
 
 // Default background image if not loaded yet
-const defaultBackground = "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=80";
+const defaultBackground =
+  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=80";
 
 export function HomePage() {
   const [props, setProps] = useState<Property[]>([]);
@@ -55,7 +62,9 @@ export function HomePage() {
   const settings = useStore((s) => s.settings) ?? defaultSettings;
 
   useEffect(() => {
-    getProperties().then(setProps).catch(() => {});
+    getProperties()
+      .then(setProps)
+      .catch(() => {});
     getHomeContent()
       .then(setContent)
       .catch(() => {
@@ -64,7 +73,8 @@ export function HomePage() {
           hero: {
             eyebrow: "Trusted Real Estate Advisor in Addis Ababa",
             title: "Find your next home or investment with Belay.",
-            subtitle: "Verified listings across the city — apartments, villas, commercial spaces, and land. Personal, professional guidance from first viewing to closing.",
+            subtitle:
+              "Verified listings across the city — apartments, villas, commercial spaces, and land. Personal, professional guidance from first viewing to closing.",
             image: defaultBackground,
             imageAlt: "Modern residential building in Addis Ababa",
           },
@@ -77,30 +87,41 @@ export function HomePage() {
           featured: {
             eyebrow: "Handpicked",
             title: "Featured Properties",
-            subtitle: "A curated selection of the most sought-after listings in Addis Ababa.",
+            subtitle:
+              "A curated selection of the most sought-after listings in Addis Ababa.",
           },
           browseByType: {
             eyebrow: "Explore",
             title: "Browse by Type",
-            subtitle: "Whether you're looking for a family home or a strategic investment, start here.",
+            subtitle:
+              "Whether you're looking for a family home or a strategic investment, start here.",
             items: [],
           },
           meetBelay: {
             eyebrow: "Meet Your Advisor",
             titlePrefix: "Meet",
-            badges: ["5+ Years Experience", "Certified Sales Professional", "Verified Listings Only"],
+            badges: [
+              "5+ Years Experience",
+              "Certified Sales Professional",
+              "Verified Listings Only",
+            ],
             yearsBadge: { value: "5+", label: "Years in Real Estate" },
           },
           testimonials: {
             eyebrow: "Testimonials",
             title: "Trusted by clients across Addis",
             items: [
-              { name: "Selam T.", quote: "Belay found us our dream apartment in Bole within two weeks. Honest advice, zero pressure — a rare experience." },
+              {
+                name: "Selam T.",
+                quote:
+                  "Belay found us our dream apartment in Bole within two weeks. Honest advice, zero pressure — a rare experience.",
+              },
             ],
           },
           finalCta: {
             title: "Ready to find your next property?",
-            subtitle: "Reach out today for a no-pressure conversation about what you're looking for.",
+            subtitle:
+              "Reach out today for a no-pressure conversation about what you're looking for.",
           },
         });
       });
@@ -110,7 +131,9 @@ export function HomePage() {
   if (!content) {
     return (
       <PublicLayout transparent>
-        <div className="flex min-h-[50vh] items-center justify-center text-muted-foreground">Loading…</div>
+        <div className="flex min-h-[50vh] items-center justify-center text-muted-foreground">
+          Loading…
+        </div>
       </PublicLayout>
     );
   }
@@ -126,7 +149,10 @@ export function HomePage() {
           title={content.featured.title}
           subtitle={content.featured.subtitle}
           action={
-            <Link to="/properties" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-primary-dark">
+            <Link
+              to="/properties"
+              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-primary-dark"
+            >
               View all <ArrowRight className="h-4 w-4" />
             </Link>
           }
@@ -160,74 +186,203 @@ function Hero({ content }: { content: HomeContent }) {
             type: type || undefined,
             area: area || undefined,
             priceMax: priceMax || undefined,
-          }).filter(([, v]) => v != null && v !== "")
-        )
-      ).toString()}`
+          }).filter(([, v]) => v != null && v !== ""),
+        ),
+      ).toString()}`,
     );
   }
 
-  // Modern, high-quality real estate portfolio flow images
-  const flowingPortfolioCol1 = [
-    "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=600&q=80",
+  // Highly-curated properties with actual pricing, sizes, locations and luxury specifications
+  const portfolioCol1 = [
+    {
+      img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80",
+      title: "The Vertex Penthouse",
+      location: "Bole, Addis Ababa",
+      price: "ETB 24,500,000",
+      type: "Apartment",
+      specs: "3 Beds • 3 Baths • 185 m²",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80",
+      title: "Zoma Premium Villa",
+      location: "Old Airport",
+      price: "ETB 85,000,000",
+      type: "Luxury Villa",
+      specs: "5 Beds • 6 Baths • 450 m²",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80",
+      title: "CMC Horizon Duplex",
+      location: "CMC, Addis Ababa",
+      price: "ETB 18,900,000",
+      type: "Duplex",
+      specs: "2 Beds • 2 Baths • 140 m²",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=600&q=80",
+      title: "Meskel Square Plaza",
+      location: "Kazanchis",
+      price: "ETB 45,000,000",
+      type: "Commercial",
+      specs: "Offices • 350 m²",
+    },
+    // Duplicate 1:1 for perfect loop seamless scroll
+    {
+      img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80",
+      title: "The Vertex Penthouse",
+      location: "Bole, Addis Ababa",
+      price: "ETB 24,500,000",
+      type: "Apartment",
+      specs: "3 Beds • 3 Baths • 185 m²",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80",
+      title: "Zoma Premium Villa",
+      location: "Old Airport",
+      price: "ETB 85,000,000",
+      type: "Luxury Villa",
+      specs: "5 Beds • 6 Baths • 450 m²",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80",
+      title: "CMC Horizon Duplex",
+      location: "CMC, Addis Ababa",
+      price: "ETB 18,900,000",
+      type: "Duplex",
+      specs: "2 Beds • 2 Baths • 140 m²",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=600&q=80",
+      title: "Meskel Square Plaza",
+      location: "Kazanchis",
+      price: "ETB 45,000,000",
+      type: "Commercial",
+      specs: "Offices • 350 m²",
+    },
   ];
 
-  const flowingPortfolioCol2 = [
-    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80",
+  const portfolioCol2 = [
+    {
+      img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80",
+      title: "Bole High-rise Studio",
+      location: "Bole Atlas",
+      price: "ETB 9,500,000",
+      type: "Studio",
+      specs: "1 Bed • 1 Bath • 65 m²",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=600&q=80",
+      title: "Imperial Garden Villa",
+      location: "Summit, Addis",
+      price: "ETB 58,000,000",
+      type: "Villa",
+      specs: "4 Beds • 4 Baths • 380 m²",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=600&q=80",
+      title: "The Century Residency",
+      location: "Kazanchis",
+      price: "ETB 31,000,000",
+      type: "Apartment",
+      specs: "3 Beds • 3 Baths • 210 m²",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80",
+      title: "Bole Commercial Outlet",
+      location: "Bole Medhanialem",
+      price: "ETB 72,000,000",
+      type: "Shop",
+      specs: "Retail • Ground Floor • 190 m²",
+    },
+    // Duplicate 1:1 for perfect loop seamless scroll
+    {
+      img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80",
+      title: "Bole High-rise Studio",
+      location: "Bole Atlas",
+      price: "ETB 9,500,000",
+      type: "Studio",
+      specs: "1 Bed • 1 Bath • 65 m²",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=600&q=80",
+      title: "Imperial Garden Villa",
+      location: "Summit, Addis",
+      price: "ETB 58,000,000",
+      type: "Villa",
+      specs: "4 Beds • 4 Baths • 380 m²",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=600&q=80",
+      title: "The Century Residency",
+      location: "Kazanchis",
+      price: "ETB 31,000,000",
+      type: "Apartment",
+      specs: "3 Beds • 3 Baths • 210 m²",
+    },
+    {
+      img: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80",
+      title: "Bole Commercial Outlet",
+      location: "Bole Medhanialem",
+      price: "ETB 72,000,000",
+      type: "Shop",
+      specs: "Retail • Ground Floor • 190 m²",
+    },
   ];
 
   return (
-    <section className="relative min-h-[90vh] w-full overflow-hidden bg-ink text-white lg:flex lg:items-center">
+    <section className="relative min-h-[92vh] w-full overflow-hidden bg-gradient-to-br from-[#0c0d0f] via-[#121418] to-[#1a1c22] text-white lg:flex lg:items-center">
+      {/* Dynamic Animated Glowing Backdrop Gradient Blobs (Framer-like ambient feel) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="absolute top-1/4 left-1/4 w-[350px] h-[350px] bg-primary/10 rounded-full blur-[110px] animate-glow" />
+        <div className="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] bg-primary-dark/80 rounded-full blur-[140px] animate-glow [animation-delay:4s]" />
+      </div>
+
       {/* Background Admin Image on mobile & Desktop fallback element */}
-      <div className="absolute inset-0 block h-full w-full opacity-35 lg:hidden">
+      <div className="absolute inset-0 block h-full w-full opacity-20 lg:hidden z-0">
         <img
           src={resolveImageUrl(content.hero.image)}
           alt={content.hero.imageAlt}
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d0f] via-[#121418]/90 to-[#121418]/60" />
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-20 pt-28 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-20 pt-28 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24 z-10">
         {/* Left Side: Content & Search */}
-        <div className="relative z-10 lg:col-span-7 flex flex-col justify-center">
-          <span className="inline-block text-xs font-medium uppercase tracking-[0.22em] text-primary">
-            {content.hero.eyebrow}
-          </span>
-          <h1 className="mt-4 max-w-2xl font-serif text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
+        <div className="lg:col-span-7 flex flex-col justify-center">
+          <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 bg-white/5 border border-white/10 w-fit">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/90">
+              {content.hero.eyebrow}
+            </span>
+          </div>
+
+          <h1 className="mt-6 max-w-2xl font-serif text-4xl font-bold leading-[1.12] text-white sm:text-5xl lg:text-[56px] tracking-tight">
             {content.hero.title}
           </h1>
-          <p className="mt-4 max-w-xl text-base text-white/80 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base text-white/70 leading-relaxed sm:text-lg">
             {content.hero.subtitle}
           </p>
 
-          {/* Search bar inside the Left Side content */}
-          <div className="mt-10 w-full max-w-3xl rounded-2xl bg-white p-5 shadow-lift sm:p-6 text-ink">
-            <div className="grid gap-3 md:grid-cols-[1fr_1fr_1fr_auto]">
+          {/* Premium Glassmorphic Search Control Center */}
+          <div className="mt-10 w-full max-w-3xl rounded-3xl bg-white/[0.04] backdrop-blur-2xl border border-white/10 p-6 shadow-2xl relative">
+            <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.01] to-white/[0.03] rounded-3xl pointer-events-none" />
+            <div className="grid gap-4 md:grid-cols-[1.1fr_1fr_1.1fr_auto]">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
+                <label className="mb-2 block text-xs font-semibold text-white/50 tracking-wider uppercase">
                   Property Type
                 </label>
                 <Select value={type} onValueChange={setType}>
-                  <SelectTrigger className="border-border">
+                  <SelectTrigger className="border-white/15 bg-white/[0.05] text-white focus:ring-1 focus:ring-primary h-11 rounded-xl">
                     <SelectValue placeholder="Any type" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="bg-[#121418] border-white/10 text-white">
                     {propertyTypes.map((t) => (
-                      <SelectItem key={t} value={t}>
+                      <SelectItem
+                        key={t}
+                        value={t}
+                        className="hover:bg-white/5"
+                      >
                         {propertyTypeLabels[t]}
                       </SelectItem>
                     ))}
@@ -235,22 +390,22 @@ function Hero({ content }: { content: HomeContent }) {
                 </Select>
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
+                <label className="mb-2 block text-xs font-semibold text-white/50 tracking-wider uppercase">
                   Area
                 </label>
                 <Input
-                  className="border-border bg-white text-ink placeholder:text-muted-foreground/60 h-10"
+                  className="border-white/15 bg-white/[0.05] text-white placeholder:text-white/35 focus:ring-1 focus:ring-primary h-11 rounded-xl w-full"
                   placeholder="e.g. Bole, CMC"
                   value={area}
                   onChange={(e) => setArea(e.target.value)}
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
+                <label className="mb-2 block text-xs font-semibold text-white/50 tracking-wider uppercase">
                   Max Price (ETB)
                 </label>
                 <Input
-                  className="border-border bg-white text-ink placeholder:text-muted-foreground/60 h-10 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  className="border-white/15 bg-white/[0.05] text-white placeholder:text-white/35 focus:ring-1 focus:ring-primary h-11 rounded-xl w-full [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   type="number"
                   placeholder="Any"
                   value={priceMax}
@@ -260,61 +415,76 @@ function Hero({ content }: { content: HomeContent }) {
               <div className="flex items-end">
                 <Button
                   onClick={search}
-                  className="h-10 w-full bg-primary hover:bg-primary-dark text-white md:w-auto md:px-8"
+                  className="h-11 w-full bg-primary hover:bg-primary-dark text-white rounded-xl shadow-lg transition-transform duration-200 active:scale-95 md:w-auto md:px-8 font-semibold"
                 >
-                  <Search className="mr-2 h-4 w-4" /> Search
+                  <Search className="mr-2 h-4.5 w-4.5" /> Search
                 </Button>
               </div>
             </div>
           </div>
 
-          {/* Elegant display showing current Admin set Hero image */}
-          <div className="mt-8 flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl p-4 max-w-md">
-            <img
-              src={resolveImageUrl(content.hero.image)}
-              alt="Admin selection"
-              className="w-16 h-16 object-cover rounded-xl shadow-soft border border-white/10"
-            />
+          {/* Luxurious status indicator displaying current Admin set Hero image */}
+          <div className="mt-8 flex items-center gap-4 bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl p-4 max-w-sm">
+            <div className="relative">
+              <img
+                src={resolveImageUrl(content.hero.image)}
+                alt="Admin selection"
+                className="w-14 h-14 object-cover rounded-xl shadow-lg border border-white/15"
+              />
+              <span className="absolute -bottom-1.5 -right-1.5 flex h-4 w-4">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+                <span className="relative inline-flex rounded-full h-4 w-4 bg-primary" />
+              </span>
+            </div>
             <div>
-              <div className="text-xs font-medium uppercase tracking-[0.1em] text-primary">
-                Featured Selection
+              <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-primary">
+                Featured Cover Image
               </div>
-              <div className="text-sm font-semibold text-white mt-0.5 truncate max-w-[200px]">
-                {content.hero.imageAlt || "Beautiful Selection"}
+              <div className="text-xs font-semibold text-white mt-1 truncate max-w-[220px]">
+                {content.hero.imageAlt || "Exclusive House"}
               </div>
-              <div className="text-xs text-white/60 mt-0.5">
-                Set by Administrator
+              <div className="text-[10px] text-white/40 mt-0.5">
+                Dynamic Background Admin Choice
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right Side: Modern flowing portfolio cards animation */}
-        <div className="hidden lg:col-span-5 lg:flex h-[600px] overflow-hidden gap-6 relative">
-          {/* Fading overlay gradients top and bottom */}
-          <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-ink to-transparent z-10 pointer-events-none" />
-          <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-ink to-transparent z-10 pointer-events-none" />
+        {/* Right Side: Ultra-premium flowing property portfolio animation cards */}
+        <div className="hidden lg:col-span-5 lg:flex h-[620px] overflow-hidden gap-6 relative select-none">
+          {/* Fading absolute overlay blur gradients top and bottom */}
+          <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-[#0c0d0f] via-[#121418]/60 to-transparent z-10 pointer-events-none" />
+          <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#1a1c22] via-[#121418]/60 to-transparent z-10 pointer-events-none" />
 
           {/* First flowing column - going UP */}
-          <div className="flex flex-col gap-6 w-1/2 animate-marquee-up hover:[animation-play-state:paused] cursor-pointer">
-            {flowingPortfolioCol1.map((url, i) => (
+          <div className="flex flex-col gap-6 w-1/2 animate-marquee-up hover:[animation-play-state:paused] cursor-grab active:cursor-grabbing transition-transform duration-300">
+            {portfolioCol1.map((item, i) => (
               <div
-                key={`col1-${i}`}
-                className="relative overflow-hidden rounded-2xl aspect-[4/5] bg-neutral-900 border border-white/5 group shadow-lift transition-all duration-300 hover:scale-105"
+                key={`portfolio1-${i}`}
+                className="relative overflow-hidden rounded-2xl bg-white/[0.03] border border-white/[0.08] shadow-lift group transition-all duration-300 hover:scale-[1.03] hover:border-primary/40"
               >
-                <img
-                  src={url}
-                  alt="Portfolio"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                  <div>
-                    <span className="text-[10px] uppercase font-bold tracking-widest text-primary">
-                      Exclusive Portfolio
-                    </span>
-                    <h4 className="text-sm font-semibold text-white mt-1">
-                      Addis Premium Property
-                    </h4>
+                <div className="aspect-[4/4.5] overflow-hidden relative">
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-[9px] font-bold tracking-widest text-primary uppercase px-2.5 py-1 rounded-full border border-white/10">
+                    {item.type}
+                  </span>
+                </div>
+                <div className="p-4 bg-gradient-to-b from-white/[0.02] to-white/[0.05]">
+                  <h4 className="text-sm font-semibold text-white truncate">
+                    {item.title}
+                  </h4>
+                  <div className="text-[11px] text-white/50 mt-1 truncate">
+                    {item.location}
+                  </div>
+                  <div className="text-xs text-white/40 mt-1 truncate font-sans">
+                    {item.specs}
+                  </div>
+                  <div className="text-sm font-bold text-primary mt-2">
+                    {item.price}
                   </div>
                 </div>
               </div>
@@ -322,25 +492,34 @@ function Hero({ content }: { content: HomeContent }) {
           </div>
 
           {/* Second flowing column - going DOWN */}
-          <div className="flex flex-col gap-6 w-1/2 animate-marquee-down hover:[animation-play-state:paused] cursor-pointer">
-            {flowingPortfolioCol2.map((url, i) => (
+          <div className="flex flex-col gap-6 w-1/2 animate-marquee-down hover:[animation-play-state:paused] cursor-grab active:cursor-grabbing transition-transform duration-300">
+            {portfolioCol2.map((item, i) => (
               <div
-                key={`col2-${i}`}
-                className="relative overflow-hidden rounded-2xl aspect-[4/5] bg-neutral-900 border border-white/5 group shadow-lift transition-all duration-300 hover:scale-105"
+                key={`portfolio2-${i}`}
+                className="relative overflow-hidden rounded-2xl bg-white/[0.03] border border-white/[0.08] shadow-lift group transition-all duration-300 hover:scale-[1.03] hover:border-primary/40"
               >
-                <img
-                  src={url}
-                  alt="Portfolio"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                  <div>
-                    <span className="text-[10px] uppercase font-bold tracking-widest text-primary">
-                      Premium Quality
-                    </span>
-                    <h4 className="text-sm font-semibold text-white mt-1">
-                      Addis Premium Residence
-                    </h4>
+                <div className="aspect-[4/4.5] overflow-hidden relative">
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-[9px] font-bold tracking-widest text-primary uppercase px-2.5 py-1 rounded-full border border-white/10">
+                    {item.type}
+                  </span>
+                </div>
+                <div className="p-4 bg-gradient-to-b from-white/[0.02] to-white/[0.05]">
+                  <h4 className="text-sm font-semibold text-white truncate">
+                    {item.title}
+                  </h4>
+                  <div className="text-[11px] text-white/50 mt-1 truncate">
+                    {item.location}
+                  </div>
+                  <div className="text-xs text-white/40 mt-1 truncate font-sans">
+                    {item.specs}
+                  </div>
+                  <div className="text-sm font-bold text-primary mt-2">
+                    {item.price}
                   </div>
                 </div>
               </div>

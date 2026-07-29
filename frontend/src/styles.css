@@ -123,12 +123,39 @@
       transform: translateY(0%);
     }
   }
+  @keyframes ambient-glow {
+    0%, 100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+      transform: translate(30px, -50px) scale(1.15);
+    }
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+  }
 
   .animate-marquee-up {
-    animation: marquee-up 35s linear infinite;
+    animation: marquee-up 38s linear infinite;
   }
   .animate-marquee-down {
-    animation: marquee-down 35s linear infinite;
+    animation: marquee-down 38s linear infinite;
+  }
+  .animate-glow {
+    animation: ambient-glow 15s ease-in-out infinite;
+  }
+
+  .glassmorphism {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glassmorphism-light {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
   }
 }
 
