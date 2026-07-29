@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+backend/.env
+
+# Uploads (keep folder, ignore files)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Build
+backend/dist/
+frontend/.output/
+frontend/dist/
+
+# Prisma (keep migrations tracked; ignore generated client only)
+
+# OS
+.DS_Store
+Thumbs.db
